@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/SEU_USUARIO/SEU_REPO.git # ajuste
+    repoURL: https://github.com/passosjoy/DevOps-SRE-SR-LAB.git # ajuste
     targetRevision: main
     path: k8s/base
   destination:

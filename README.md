@@ -24,7 +24,7 @@ Aprender fazendo: você vai provisionar infraestrutura, implantar aplicações e
 | Kafka, RabbitMQ, Elasticsearch | `k8s/data/`, `docs/06-mensageria-busca.md` |
 | Automações com Node.js e Python | `scripts/`, `app/` |
 | Padrões técnicos, boas práticas, observabilidade, confiabilidade e segurança | `observability/`, `docs/05-observabilidade-sre.md` |
-| GitOps e Argo CD | `gitops/` |
+| GitOps e Argo CD | `gitops/`, `docs/08-gitops-argocd.md` |
 | Práticas de SRE | `docs/05-observabilidade-sre.md`, `docs/07-troubleshooting-rca.md` |
 
 ## Estrutura do repositório
@@ -62,7 +62,7 @@ Aprender fazendo: você vai provisionar infraestrutura, implantar aplicações e
 5. **Observabilidade e SRE** — leia `docs/05-observabilidade-sre.md` e aplique `observability/`.
 6. **Mensageria e busca** — leia `docs/06-mensageria-busca.md` e suba `k8s/data/`.
 7. **Troubleshooting e RCA** — leia `docs/07-troubleshooting-rca.md` e faça os cenários.
-8. **GitOps** — aplique `gitops/argocd-application.yaml`.
+8. **GitOps** — leia `docs/08-gitops-argocd.md` e aplique `gitops/argocd-application.yaml`.
 
 ## Como usar este lab
 - Cada doc em `docs/` tem: **conceitos-chave**, **passo a passo**, **exercícios** e **checklist de fixação**.

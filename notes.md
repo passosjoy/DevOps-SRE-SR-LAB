@@ -21,6 +21,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
 | Observabilidade e SRE | [05 — Observabilidade/SRE](docs/05-observabilidade-sre.md) | [Exercícios](docs/05-observabilidade-sre.md#exercícios) | [Checklist de fixação](docs/05-observabilidade-sre.md#checklist-de-fixação) | [ ] |
 | Kafka, RabbitMQ e Elasticsearch | [06 — Mensageria e busca](docs/06-mensageria-busca.md) | [Exercícios](docs/06-mensageria-busca.md#exercícios) | [Checklist de fixação](docs/06-mensageria-busca.md#checklist-de-fixação) | [ ] |
 | Troubleshooting e RCA | [07 — Troubleshooting/RCA](docs/07-troubleshooting-rca.md) | [Cenários de prática](docs/07-troubleshooting-rca.md#cenários-de-prática-simule-e-responda) | [Checklist de fixação](docs/07-troubleshooting-rca.md#checklist-de-fixação) | [ ] |
+| GitOps e Argo CD | [08 — GitOps/Argo CD](docs/08-gitops-argocd.md) | [Exercícios](docs/08-gitops-argocd.md#exercícios) | [Checklist de fixação](docs/08-gitops-argocd.md#checklist-de-fixação) | [ ] |
 
 ## Tarefas por tema
 
@@ -93,6 +94,16 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Praticar os [Cenários de prática](docs/07-troubleshooting-rca.md#cenários-de-prática-simule-e-responda)
   - [ ] Preencher o [Template de RCA (blameless)](docs/07-troubleshooting-rca.md#template-de-rca-blameless)
   - [ ] Validar o [Checklist de fixação](docs/07-troubleshooting-rca.md#checklist-de-fixação)
+- Evidências:
+  - 
+
+### 08 — GitOps e Argo CD
+- Guia: [docs/08-gitops-argocd.md](docs/08-gitops-argocd.md)
+- Tarefas:
+  - [ ] Fazer os [Exercícios](docs/08-gitops-argocd.md#exercícios)
+  - [ ] Instalar o Argo CD e aplicar `gitops/argocd-application.yaml`
+  - [ ] Testar drift/self-heal e rollback via Git
+  - [ ] Validar o [Checklist de fixação](docs/08-gitops-argocd.md#checklist-de-fixação)
 - Evidências:
   - 
 

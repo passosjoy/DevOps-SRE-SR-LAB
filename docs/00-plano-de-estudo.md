@@ -15,12 +15,12 @@ Use este plano como trilha de 2–4 semanas. Ajuste o ritmo conforme sua experi�
 
 ## Semana 2 — CI/CD + DevSecOps
 
-- [ ] Entender pipeline declarativo Jenkins (stages, agent, environment, post)
-- [ ] Ler `jenkins/Jenkinsfile` e identificar onde cada controle de segurança entra
-- [ ] Entender Groovy no contexto de Jenkins (shared library, steps, vars)
-- [ ] Diferenciar SAST, SCA, scan de imagem, DAST, secret scanning
-- [ ] Praticar: simular correção de vulnerabilidade (bump de dependência + rebuild)
-- [ ] Entender políticas: falhar pipeline por severidade, exceções com prazo
+- [x] Entender pipeline declarativo Jenkins (stages, agent, environment, post)
+- [x] Ler `jenkins/Jenkinsfile` e identificar onde cada controle de segurança entra
+- [x] Entender Groovy no contexto de Jenkins (shared library, steps, vars)
+- [x] Diferenciar SAST, SCA, scan de imagem, DAST, secret scanning
+- [x] Praticar: simular correção de vulnerabilidade (bump de dependência + rebuild)
+- [x] Entender políticas: falhar pipeline por severidade, exceções com prazo
 
 **Exercício prático:** adicione um stage fictício de "DAST" no Jenkinsfile e defina critério de gate.
 

@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "id": "CVE-2024-0001",
+      "package": "openssl",
+      "version": "1.1.1t",
+      "severity": "HIGH",
+      "fix_version": "1.1.1u",
+      "source": "trivy-image",
+      "title": "Exemplo de vulnerabilidade em biblioteca de sistema"
+    },
+    {
+      "id": "CVE-2025-1234",
+      "package": "express",
+      "version": "4.18.1",
+      "severity": "CRITICAL",
+      "fix_version": "4.18.3",
+      "source": "npm-audit",
+      "title": "Exemplo de vulnerabilidade em dependência Node.js"
+    },
+    {
+      "id": "GHSA-xxxx-yyyy-zzzz",
+      "package": "requests",
+      "version": "2.31.0",
+      "severity": "MEDIUM",
+      "fix_version": "2.32.0",
+      "source": "sca",
+      "title": "Exemplo de vulnerabilidade em dependência Python"
+    }
+  ]
+}

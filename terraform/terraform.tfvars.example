@@ -1,0 +1,8 @@
+aws_region         = "us-east-1"
+project_name        = "sysmap"
+environment         = "dev"
+eks_cluster_version = "1.30"
+node_instance_types = ["t3.medium"]
+node_desired_size   = 2
+node_min_size       = 1
+node_max_size       = 4

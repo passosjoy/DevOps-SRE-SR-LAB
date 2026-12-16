@@ -1,0 +1,28 @@
+# Exemplo de Pod "hardened" para referência (não aplicado automaticamente).
+# Use como base ao criar novos workloads.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hardened-example
+  namespace: sre-lab
+spec:
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: app
+      image: sre-lab-app:local
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+      resources:
+        requests:
+          cpu: 50m
+          memory: 64Mi
+        limits:
+          cpu: 200m
+          memory: 128Mi

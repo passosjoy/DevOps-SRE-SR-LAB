@@ -1,0 +1,15 @@
+{
+  "name": "sre-lab-app",
+  "version": "1.0.0",
+  "description": "Sample app for DevOps/SRE lab",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "lint": "node -c src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

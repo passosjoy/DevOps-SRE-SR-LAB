@@ -1,0 +1,23 @@
+# Exemplo de Argo CD Application (GitOps)
+# Aplica os manifests de k8s/base/ deste repositório em um cluster com Argo CD instalado.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sre-lab-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/SEU_USUARIO/SEU_REPO.git # ajuste
+    targetRevision: main
+    path: k8s/base
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sre-lab
+  syncPolicy:
+    automated:
+      prune: true      # remove recursos que saíram do Git
+      selfHeal: true   # corrige drift manual no cluster
+    syncOptions:
+      - CreateNamespace=true
+  revisionHistoryLimit: 10

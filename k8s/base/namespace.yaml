@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sre-lab
+  labels:
+    name: sre-lab
+    # Para clusters com Pod Security Admission habilitado, ajuste conforme necessidade.
+    # pod-security.kubernetes.io/enforce: "baseline"

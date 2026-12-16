@@ -1,0 +1,70 @@
+# Exemplo de PrometheusRule (requer Prometheus Operator / kube-prometheus-stack)
+# Ajuste os nomes de métricas conforme seu stack (ex.: http_requests_total do ingress/app).
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: sre-lab-app-rules
+  namespace: sre-lab
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: sre-lab-app.availability
+      rules:
+        # Sintoma: taxa de erro alta (impacta usuário)
+        - alert: HighErrorRate
+          expr: |
+            (
+              sum(rate(http_requests_total{namespace="sre-lab",job="sre-lab-app",status=~"5.."}[5m]))
+              /
+              clamp_min(sum(rate(http_requests_total{namespace="sre-lab",job="sre-lab-app"}[5m])), 1)
+            ) > 0.02
+          for: 5m
+          labels:
+            severity: critical
+            service: sre-lab-app
+          annotations:
+            summary: "Alta taxa de erros 5xx no sre-lab-app"
+            description: "Mais de 2% das requisições estão falhando com 5xx por 5 minutos."
+            runbook: "docs/05-observabilidade-sre.md#runbook-mínimo-exemplo-higherrorrate"
+
+        # Sintoma: latência alta
+        - alert: HighLatencyP95
+          expr: |
+            histogram_quantile(
+              0.95,
+              sum(rate(http_request_duration_seconds_bucket{namespace="sre-lab",job="sre-lab-app"}[5m])) by (le)
+            ) > 0.3
+          for: 10m
+          labels:
+            severity: warning
+            service: sre-lab-app
+          annotations:
+            summary: "Latência p95 alta no sre-lab-app"
+            description: "p95 acima de 300ms por 10 minutos."
+
+    - name: sre-lab-app.saturation
+      rules:
+        # Causa/saturação: pods reiniciando (pode ou não impactar usuário, mas é sinal importante)
+        - alert: PodRestartingFrequently
+          expr: |
+            increase(kube_pod_container_status_restarts_total{namespace="sre-lab",pod=~"sre-lab-app-.*"}[10m]) > 3
+          for: 10m
+          labels:
+            severity: warning
+            service: sre-lab-app
+          annotations:
+            summary: "Pods do sre-lab-app reiniciando com frequência"
+            description: "Mais de 3 restarts em 10 minutos. Investigue crash, OOM, probes."
+
+        # Causa/saturação: sem réplicas disponíveis
+        - alert: DeploymentUnavailableReplicas
+          expr: |
+            kube_deployment_status_replicas_available{namespace="sre-lab",deployment="sre-lab-app"} < 1
+          for: 2m
+          labels:
+            severity: critical
+            service: sre-lab-app
+          annotations:
+            summary: "Nenhuma réplica disponível do sre-lab-app"
+            description: "Deployment sem réplicas disponíveis por 2 minutos."

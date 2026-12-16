@@ -1,0 +1,157 @@
+// Jenkinsfile declarativo - Lab DevOps/SRE Sênior
+// Pipeline de exemplo: build -> test -> SAST/SCA -> image scan -> push -> deploy
+// Adapte credenciais, registry e cluster para seu ambiente.
+
+pipeline {
+  agent any
+
+  options {
+    timeout(time: 30, unit: 'MINUTES')
+    disableConcurrentBuilds()
+    timestamps()
+    buildDiscarder(logRotator(numToKeepStr: '20'))
+  }
+
+  environment {
+    AWS_REGION      = 'us-east-1'
+    PROJECT_NAME    = 'sre-lab'
+    APP_DIR         = 'app'
+    IMAGE_NAME      = "${env.PROJECT_NAME}-app"
+    // Em produção, use credencial/registry real (ex.: ECR URL via parametro/credencial)
+    IMAGE_TAG       = "${env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : env.BUILD_NUMBER}"
+    DOCKER_IMAGE    = "${env.IMAGE_NAME}:${env.IMAGE_TAG}"
+    // Exemplo: ECR_REGISTRY = "123456789012.dkr.ecr.us-east-1.amazonaws.com"
+  }
+
+  parameters {
+    booleanParam(name: 'RUN_DEPLOY', defaultValue: false, description: 'Executar deploy no cluster (requer kubeconfig/credenciais)')
+    booleanParam(name: 'FAIL_ON_HIGH', defaultValue: true, description: 'Falhar pipeline em vulnerabilidades HIGH/CRITICAL')
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        checkout scm
+        sh 'git --version || true'
+      }
+    }
+
+    stage('Install & Test (Node.js)') {
+      steps {
+        dir("${APP_DIR}") {
+          sh '''
+            node --version
+            npm --version
+            npm ci || npm install
+            npm run lint
+            npm test
+          '''
+        }
+      }
+    }
+
+    stage('SAST (Semgrep)') {
+      steps {
+        sh '''
+          echo "[SAST] Rodando Semgrep (exemplo)"
+          if command -v semgrep >/dev/null 2>&1; then
+            semgrep --config auto --error --severity ERROR ${APP_DIR}
+          else
+            echo "Semgrep não instalado no agente. Stage em modo educativo (não falha)."
+            echo "Instale: pip install semgrep"
+          fi
+        '''
+      }
+    }
+
+    stage('SCA / Dependency Scan') {
+      steps {
+        dir("${APP_DIR}") {
+          sh '''
+            echo "[SCA] npm audit (exemplo)"
+            # Ajuste a política conforme seu contexto. --omit=dev reduz ruído de dev deps.
+            npm audit --omit=dev --audit-level=high || if [ "${FAIL_ON_HIGH}" = "true" ]; then exit 1; else echo "WARN: vulnerabilidades encontradas"; fi
+          '''
+        }
+      }
+    }
+
+    stage('Build Docker Image') {
+      steps {
+        sh '''
+          echo "[BUILD] Construindo imagem ${DOCKER_IMAGE}"
+          docker build -t ${DOCKER_IMAGE} ${APP_DIR}
+          docker image ls | head -n 10
+        '''
+      }
+    }
+
+    stage('Container Image Scan (Trivy)') {
+      steps {
+        sh '''
+          echo "[IMAGE SCAN] Trivy (exemplo)"
+          if command -v trivy >/dev/null 2>&1; then
+            SEV="HIGH,CRITICAL"
+            if [ "${FAIL_ON_HIGH}" = "true" ]; then
+              trivy image --severity ${SEV} --exit-code 1 --no-progress ${DOCKER_IMAGE}
+            else
+              trivy image --severity ${SEV} --exit-code 0 --no-progress ${DOCKER_IMAGE}
+            fi
+          else
+            echo "Trivy não instalado no agente. Stage em modo educativo (não falha)."
+          fi
+        '''
+      }
+    }
+
+    stage('Push (ECR)') {
+      when {
+        allOf {
+          branch 'main'
+          expression { return env.BRANCH_NAME == 'main' }
+        }
+      }
+      steps {
+        // Exemplo: requer AWS CLI e credenciais configuradas no agente/role
+        sh '''
+          echo "[PUSH] Exemplo de push para ECR (ajuste o registry/credenciais)"
+          # aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${ECR_REGISTRY}
+          # docker tag ${DOCKER_IMAGE} ${ECR_REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}
+          # docker push ${ECR_REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}
+          echo "Push pulado (lab): configure ECR_REGISTRY e credenciais para habilitar."
+        '''
+      }
+    }
+
+    stage('Deploy (Kubernetes/EKS)') {
+      when {
+        expression { return params.RUN_DEPLOY == true }
+      }
+      steps {
+        sh '''
+          echo "[DEPLOY] Aplicando manifests no cluster (exemplo)"
+          # aws eks update-kubeconfig --region ${AWS_REGION} --name sre-lab-dev-eks
+          kubectl version --client
+          kubectl apply -f k8s/base/namespace.yaml
+          kubectl apply -f k8s/base/configmap.yaml
+          kubectl apply -f k8s/base/deployment.yaml
+          kubectl apply -f k8s/base/service.yaml
+          kubectl -n sre-lab rollout status deploy/sre-lab-app --timeout=120s
+        '''
+      }
+    }
+  }
+
+  post {
+    always {
+      echo "Pipeline finalizado: ${currentBuild.currentResult}"
+      // cleanWs() // habilite se tiver o plugin Workspace Cleanup
+    }
+    failure {
+      echo "Falha no pipeline. Verifique logs, scans e testes."
+    }
+    success {
+      echo "Pipeline concluído com sucesso."
+    }
+  }
+}

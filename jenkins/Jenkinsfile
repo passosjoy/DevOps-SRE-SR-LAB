@@ -4,6 +4,9 @@
 
 pipeline {
   agent any
+  tools {
+    nodejs 'nodejs-1.6.6'
+  }
 
   options {
     timeout(time: 30, unit: 'MINUTES')

@@ -1,15 +1,24 @@
-# Build/runtime em imagem única (app simples). Em apps maiores, use multi-stage.
+# Multi-stage: a stage final nao inclui npm/npx (e o tar antigo empacotado nele).
+# A app nao tem dependencias externas, so precisa do binario node em runtime.
 FROM node:26.15.0-alpine AS base
 
 WORKDIR /app
 ENV NODE_ENV=production
 
-# Copia apenas o necessário
+# Copia apenas o necessario
 COPY package.json ./
 COPY src ./src
 
-# Usuário não-root (hardening)
+# Usuario nao-root (hardening)
 RUN addgroup -S app && adduser -S app -G app
+
+FROM base AS runtime
+
+# Remove npm/npx e o node_modules interno do npm (node-tar antigo => 22 CVEs HIGH).
+# A app nao usa npm em runtime; isso reduz superficie de ataque e o resultado do Trivy.
+USER root
+RUN rm -rf /usr/local/lib/node_modules/npm \
+    && rm -f /usr/local/bin/npm /usr/local/bin/npx
 USER app
 
 EXPOSE 3000

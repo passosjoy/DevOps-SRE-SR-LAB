@@ -27,7 +27,7 @@ pipeline {
     booleanParam(name: 'ENABLE_PUBLISH', defaultValue: false, description: 'Habilita push da imagem para o registry (ECR/GHCR). Sem AWS, deixe false.')
     booleanParam(name: 'RUN_DEPLOY', defaultValue: false, description: 'Executar deploy no cluster (requer ENABLE_PUBLISH + kubeconfig/credenciais)')
     booleanParam(name: 'FAIL_ON_HIGH', defaultValue: true, description: 'Falhar pipeline em vulnerabilidades HIGH/CRITICAL')
-    string(name: 'NODE_VERSION', defaultValue: '20', description: 'Versao do Node.js a instalar no agente (via NodeSource)')
+    string(name: 'NODE_VERSION', defaultValue: '20', description: 'Versao do Node.js a usar no agente (baixada via tarball, sem root)')
   }
 
   stages {
@@ -43,28 +43,49 @@ pipeline {
         dir("${APP_DIR}") {
           sh '''
             set -e
-            echo "[NODE] Versao selecionada: ${NODE_VERSION}"
 
-            # O agente do Jenkins nao tem Node por padrao. Se ja tiver, so verifica.
+            # Parametro string pode vir vazio em Jenkinsfile declarativo -> default no shell.
+            NODE_VER="${NODE_VERSION}"
+            if [ -z "${NODE_VER}" ]; then NODE_VER="20"; fi
+            echo "[NODE] Versao selecionada: ${NODE_VER}"
+
+            # Preferencia: Node ja instalado no agente.
+            TOOLS_DIR="${WORKSPACE}/.tools"
             if command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1; then
               echo "[NODE] Ja instalado no agente:"
               node --version
               npm --version
+            elif [ -x "${TOOLS_DIR}/bin/node" ]; then
+              echo "[NODE] Reaproveitando tarball do workspace:"
+              export PATH="${TOOLS_DIR}/bin:${PATH}"
+              node --version
+              npm --version
             else
-              echo "[NODE] Node nao encontrado. Instalando via NodeSource..."
-              SUDO=""
-              if [ "$(id -u)" != "0" ]; then
-                SUDO="sudo"
-              fi
-              $SUDO apt-get update
-              $SUDO apt-get install -y ca-certificates curl gnupg
-              $SUDO mkdir -p /etc/apt/keyrings
-              curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
-                | $SUDO gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
-              echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_${NODE_VERSION}.x nodistro main" \
-                | $SUDO tee /etc/apt/sources.list.d/nodesource.list > /dev/null
-              $SUDO apt-get update
-              $SUDO apt-get install -y nodejs
+              echo "[NODE] Node ausente e sem sudo/root. Baixando tarball oficial para o workspace..."
+
+              download() {
+                if command -v curl >/dev/null 2>&1; then
+                  curl -fsSL "$1" -o "$2"
+                elif command -v wget >/dev/null 2>&1; then
+                  wget -q "$1" -O "$2"
+                else
+                  echo "[NODE] ERRO: nem curl nem wget estao disponiveis no agente." >&2
+                  return 1
+                fi
+              }
+
+              # Baixa versao LTS major (ex.: 20) como tarball binario; nao precisa de root.
+              NODE_MAJOR="${NODE_VER%%.*}"
+              NODE_DIST="$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m | sed 's/x86_64/x64/; s/aarch64/arm64/')"
+              NODE_TARBALL="node-v${NODE_MAJOR}-linux-${NODE_DIST}.tar.xz"
+              NODE_URL="https://nodejs.org/dist/latest-v${NODE_MAJOR}.x/${NODE_TARBALL}"
+
+              mkdir -p "${TOOLS_DIR}"
+              echo "[NODE] Baixando ${NODE_URL}"
+              download "${NODE_URL}" "${TOOLS_DIR}/${NODE_TARBALL}"
+              tar -xJf "${TOOLS_DIR}/${NODE_TARBALL}" -C "${TOOLS_DIR}" --strip-components=1
+
+              export PATH="${TOOLS_DIR}/bin:${PATH}"
               node --version
               npm --version
             fi

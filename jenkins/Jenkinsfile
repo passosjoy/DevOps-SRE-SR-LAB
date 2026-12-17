@@ -64,7 +64,11 @@ pipeline {
         dir("${APP_DIR}") {
           sh '''
             echo "[SCA] npm audit (exemplo)"
-            # Ajuste a política conforme seu contexto. --omit=dev reduz ruído de dev deps.
+            # npm audit exige lockfile. Gera um se nao existir (app sem deps externas).
+            if [ ! -f package-lock.json ] && [ ! -f npm-shrinkwrap.json ]; then
+              echo "[SCA] Sem lockfile; gerando package-lock.json..."
+              npm i --package-lock-only --ignore-scripts --no-audit --no-fund
+            fi
             npm audit --omit=dev --audit-level=high || if [ "${FAIL_ON_HIGH}" = "true" ]; then exit 1; else echo "WARN: vulnerabilidades encontradas"; fi
           '''
         }

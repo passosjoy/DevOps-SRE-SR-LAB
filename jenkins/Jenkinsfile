@@ -24,8 +24,10 @@ pipeline {
   }
 
   parameters {
-    booleanParam(name: 'RUN_DEPLOY', defaultValue: false, description: 'Executar deploy no cluster (requer kubeconfig/credenciais)')
+    booleanParam(name: 'ENABLE_PUBLISH', defaultValue: false, description: 'Habilita push da imagem para o registry (ECR/GHCR). Sem AWS, deixe false.')
+    booleanParam(name: 'RUN_DEPLOY', defaultValue: false, description: 'Executar deploy no cluster (requer ENABLE_PUBLISH + kubeconfig/credenciais)')
     booleanParam(name: 'FAIL_ON_HIGH', defaultValue: true, description: 'Falhar pipeline em vulnerabilidades HIGH/CRITICAL')
+    string(name: 'NODE_VERSION', defaultValue: '20', description: 'Versao do Node.js a instalar no agente (via NodeSource)')
   }
 
   stages {
@@ -40,8 +42,33 @@ pipeline {
       steps {
         dir("${APP_DIR}") {
           sh '''
-            node --version
-            npm --version
+            set -e
+            echo "[NODE] Versao selecionada: ${NODE_VERSION}"
+
+            # O agente do Jenkins nao tem Node por padrao. Se ja tiver, so verifica.
+            if command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1; then
+              echo "[NODE] Ja instalado no agente:"
+              node --version
+              npm --version
+            else
+              echo "[NODE] Node nao encontrado. Instalando via NodeSource..."
+              SUDO=""
+              if [ "$(id -u)" != "0" ]; then
+                SUDO="sudo"
+              fi
+              $SUDO apt-get update
+              $SUDO apt-get install -y ca-certificates curl gnupg
+              $SUDO mkdir -p /etc/apt/keyrings
+              curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
+                | $SUDO gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
+              echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_${NODE_VERSION}.x nodistro main" \
+                | $SUDO tee /etc/apt/sources.list.d/nodesource.list > /dev/null
+              $SUDO apt-get update
+              $SUDO apt-get install -y nodejs
+              node --version
+              npm --version
+            fi
+
             npm ci || npm install
             npm run lint
             npm test
@@ -108,24 +135,27 @@ pipeline {
       when {
         allOf {
           branch 'main'
-          expression { return env.BRANCH_NAME == 'main' }
+          expression { return params.ENABLE_PUBLISH == true }
         }
       }
       steps {
         // Exemplo: requer AWS CLI e credenciais configuradas no agente/role
         sh '''
-          echo "[PUSH] Exemplo de push para ECR (ajuste o registry/credenciais)"
+          echo "[PUSH] Publicando ${DOCKER_IMAGE} (ENABLE_PUBLISH=true)"
           # aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${ECR_REGISTRY}
           # docker tag ${DOCKER_IMAGE} ${ECR_REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}
           # docker push ${ECR_REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}
-          echo "Push pulado (lab): configure ECR_REGISTRY e credenciais para habilitar."
+          echo "Configure ECR_REGISTRY e credenciais AWS para habilitar o push real."
         '''
       }
     }
 
     stage('Deploy (Kubernetes/EKS)') {
       when {
-        expression { return params.RUN_DEPLOY == true }
+        allOf {
+          expression { return params.ENABLE_PUBLISH == true }
+          expression { return params.RUN_DEPLOY == true }
+        }
       }
       steps {
         sh '''

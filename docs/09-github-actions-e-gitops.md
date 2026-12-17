@@ -34,6 +34,21 @@ E a infra (VPC/EKS/ECR) é tratada separadamente: `.github/workflows/terraform.y
 
 > O `jenkins/Jenkinsfile` fica no repo porque a vaga pede Jenkins/Groovy. Use-o como **referência de CI legado/orquestração**; o caminho moderno do lab é GitHub Actions + Argo CD.
 
+### Rodando o Jenkinsfile no lab (sem AWS)
+
+O agente Jenkins padrão não traz Node.js. O stage `Install & Test (Node.js)` detecta `node`/`npm`; se não existirem, instala Node 20 via NodeSource (requer `sudo` ou root no container do agente). O parâmetro `NODE_VERSION` controla a versão.
+
+Para **não publicar nem fazer deploy** enquanto você não tem AWS, os parâmetros vêm com `false` por padrão:
+
+| Parâmetro | Default | Efeito |
+|---|---|---|
+| `ENABLE_PUBLISH` | `false` | Controla o stage `Push (ECR)`; com `false`, nada é enviado a registry |
+| `RUN_DEPLOY` | `false` | Controla `Deploy (Kubernetes/EKS)` — só roda se `ENABLE_PUBLISH` **e** `RUN_DEPLOY` forem `true` |
+| `FAIL_ON_HIGH` | `true` | Falha em HIGH/CRITICAL (Semgrep/npm audit/Trivy) |
+| `NODE_VERSION` | `20` | Versão instalada via NodeSource quando o agente não tem Node |
+
+Ou seja: **build + scan rodam sempre; push e deploy são opt-in.** Isso evita "CD acidental" quando você ainda não configurou ECR/OIDC/kubeconfig.
+
 ## Política de severidade (por que "rodar tudo" não é o melhor)
 
 `--severity` **filtra o relatório**; quem decide se o job falha é `--exit-code`, `--error` ou `--audit-level`.

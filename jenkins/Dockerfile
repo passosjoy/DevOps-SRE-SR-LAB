@@ -3,14 +3,14 @@
 # - docker CLI: o Jenkins usa o socket do Docker do host (/var/run/docker.sock)
 #
 # Build:  docker build -t jenkins-lab:local jenkins
-# Run:    docker run -d --name jenkins-lab --group-add 0 \
+# Run:    docker run -d --name jenkins-lab -u root \
 #           -p 9090:8080 -p 50000:50000 \
 #           -v jenkins_home:/var/jenkins_home \
 #           -v /var/run/docker.sock:/var/run/docker.sock \
 #           jenkins-lab:local
 #
-# --group-add 0: o socket e root:root 660; o usuario jenkins (uid 1000)
-# precisa do grupo root para falar com o daemon do host.
+# -u root: o socket do Docker Desktop pertence a root:<gid variavel> (ex.: 1001)
+# com modo 660. Rodar como root garante acesso ao daemon sem depender do gid.
 
 FROM docker:27-cli AS dockercli
 

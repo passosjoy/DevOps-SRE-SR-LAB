@@ -86,9 +86,9 @@ kubectl -n argocd logs deploy/argocd-repo-server
 - **Permission denied**: Argo CD precisa de permissão para criar recursos no namespace destino.
 
 ## Checklist de fixação
-- [x] Sei explicar GitOps e por que o Git é a fonte de verdade
-- [x] Sei instalar o Argo CD e acessar a UI
-- [x] Sei criar uma Application apontando para um path do repo
-- [x] Sei explicar `prune` e `selfHeal`
-- [x] Sei fazer rollback via Git (revert)
-- [x] Sei diagnosticar uma Application `OutOfSync`/`Degraded`
+- [ ] Sei explicar GitOps e por que o Git é a fonte de verdade
+- [ ] Sei instalar o Argo CD e acessar a UI
+- [ ] Sei criar uma Application apontando para um path do repo
+- [ ] Sei explicar `prune` e `selfHeal`
+- [ ] Sei fazer rollback via Git (revert)
+- [ ] Sei diagnosticar uma Application `OutOfSync`/`Degraded`

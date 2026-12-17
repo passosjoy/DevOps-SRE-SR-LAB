@@ -4,6 +4,9 @@
 
 pipeline {
   agent any
+  tools {
+      node.js('22.1.0')
+  }
 
   options {
     timeout(time: 30, unit: 'MINUTES')
@@ -41,9 +44,8 @@ pipeline {
     stage('Install & Test (Node.js)') {
       steps {
         dir("${APP_DIR}") {
-          sh 'node -v'
-          sh 'npm -v'
-          sh 'npm ci'
+          sh 'npm install'
+          sh 'npm version'
         }
       }
     }

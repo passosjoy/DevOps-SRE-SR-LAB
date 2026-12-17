@@ -7,7 +7,8 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
 
 - Siga a trilha em ordem: [Plano de estudo](docs/00-plano-de-estudo.md).
 - Para cada tema, leia os conceitos, faça os exercícios e feche o checklist.
-- Registre evidências (comandos, prints, decisões, RCA) na seção [Diário de estudo](#diário-de-estudo).
+- Registre comandos e decisões no [Diário de estudo](#diário-de-estudo) e anexe os prints na [Galeria de evidências](#evidências-prints).
+- Para adicionar um print: salve o arquivo em `docs/` e inclua uma entrada nova na galeria (com o número e o nome do arquivo). Depois cite o número na linha **Evidências** do tema correspondente.
 
 ## Progresso geral
 
@@ -35,6 +36,8 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Concluir [Semana 4 — Dados/mensageria + GitOps + consolidação](docs/00-plano-de-estudo.md#semana-4--dadosmensageria--gitops--consolidação)
   - [ ] Revisar [Checklists de fixação rápida](docs/00-plano-de-estudo.md#checklists-de-fixação-rápida)
   - [ ] Manter [Evidências de estudo](docs/00-plano-de-estudo.md#evidências-de-estudo-recomendado)
+- Evidências:
+  - Ver [galeria de prints](#evidências-prints).
 
 ### 01 — AWS + EKS + Terraform
 - Guia: [docs/01-aws-eks.md](docs/01-aws-eks.md)
@@ -42,7 +45,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Fazer os [Exercícios](docs/01-aws-eks.md#exercícios)
   - [ ] Validar o [Checklist de fixação](docs/01-aws-eks.md#checklist-de-fixação)
 - Evidências:
-  - 
+  - Ver [galeria de prints](#evidências-prints).
 
 ### 02 — Kubernetes / EKS
 - Guia: [docs/02-kubernetes-eks.md](docs/02-kubernetes-eks.md)
@@ -54,7 +57,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Diagnosticar e corrigir `cni plugin not initialized` no kind/minikube ([CNI: nodes NotReady](docs/02-kubernetes-eks.md#cni-nodes-notready-cni-plugin-not-initialized))
   - [ ] Validar o [Checklist de fixação](docs/02-kubernetes-eks.md#checklist-de-fixação)
 - Evidências:
-  - 
+  - Ver [galeria de prints](#evidências-prints).
 
 ### 03 — CI/CD com Jenkins + Groovy
 - Guia: [docs/03-cicd-jenkins.md](docs/03-cicd-jenkins.md)
@@ -63,7 +66,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Revisar [Boas práticas](docs/03-cicd-jenkins.md#boas-práticas)
   - [ ] Validar o [Checklist de fixação](docs/03-cicd-jenkins.md#checklist-de-fixação)
 - Evidências:
-  - 
+  - Ver [galeria de prints](#evidências-prints).
 
 ### 04 — DevSecOps
 - Guia: [docs/04-seguranca-devsecops.md](docs/04-seguranca-devsecops.md)
@@ -72,7 +75,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Revisar o [Fluxo de tratamento de vulnerabilidade](docs/04-seguranca-devsecops.md#fluxo-de-tratamento-de-vulnerabilidade-operacional)
   - [ ] Validar o [Checklist de fixação](docs/04-seguranca-devsecops.md#checklist-de-fixação)
 - Evidências:
-  - 
+  - Ver [galeria de prints](#evidências-prints).
 
 ### 05 — Observabilidade e SRE
 - Guia: [docs/05-observabilidade-sre.md](docs/05-observabilidade-sre.md)
@@ -81,7 +84,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Montar/revisar o [Runbook mínimo](docs/05-observabilidade-sre.md#runbook-mínimo-exemplo-higherrorrate)
   - [ ] Validar o [Checklist de fixação](docs/05-observabilidade-sre.md#checklist-de-fixação)
 - Evidências:
-  - 
+  - Ver [galeria de prints](#evidências-prints).
 
 ### 06 — Kafka, RabbitMQ e Elasticsearch
 - Guia: [docs/06-mensageria-busca.md](docs/06-mensageria-busca.md)
@@ -89,7 +92,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Fazer os [Exercícios](docs/06-mensageria-busca.md#exercícios)
   - [ ] Validar o [Checklist de fixação](docs/06-mensageria-busca.md#checklist-de-fixação)
 - Evidências:
-  - 
+  - Ver [galeria de prints](#evidências-prints).
 
 ### 07 — Troubleshooting e RCA
 - Guia: [docs/07-troubleshooting-rca.md](docs/07-troubleshooting-rca.md)
@@ -98,7 +101,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Preencher o [Template de RCA (blameless)](docs/07-troubleshooting-rca.md#template-de-rca-blameless)
   - [ ] Validar o [Checklist de fixação](docs/07-troubleshooting-rca.md#checklist-de-fixação)
 - Evidências:
-  - 
+  - Ver [galeria de prints](#evidências-prints).
 
 ### 08 — GitOps e Argo CD
 - Guia: [docs/08-gitops-argocd.md](docs/08-gitops-argocd.md)
@@ -108,7 +111,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Testar drift/self-heal e rollback via Git
   - [ ] Validar o [Checklist de fixação](docs/08-gitops-argocd.md#checklist-de-fixação)
 - Evidências:
-  - 
+  - Ver [galeria de prints](#evidências-prints).
 
 ### 09 — GitHub Actions e CI/CD moderno
 - Guia: [docs/09-github-actions-e-gitops.md](docs/09-github-actions-e-gitops.md)
@@ -119,7 +122,82 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Configurar `AWS_ROLE_ARN` (OIDC) e rodar o [`.github/workflows/terraform.yml`](.github/workflows/terraform.yml) em `plan`
   - [ ] Validar o [Checklist de fixação](docs/09-github-actions-e-gitops.md#checklist-de-fixação)
 - Evidências:
-  -
+  - Ver [galeria de prints](#evidências-prints).
+
+## Evidências (prints)
+
+Todos os prints abaixo estão versionados em `docs/` e valem como evidência do laboratório.
+Ao identificar de qual tema é cada um, cite o número do print na linha **Evidências** do tema em [Tarefas por tema](#tarefas-por-tema).
+
+<details>
+<summary>Print 01 — <code>orca-paste-1797428604927-fed43e2e-28b4-4078-bc23-5422e5ce6a89.png</code></summary>
+
+<img src="docs/orca-paste-1797428604927-fed43e2e-28b4-4078-bc23-5422e5ce6a89.png" width="600" alt="Print 01">
+
+</details>
+
+<details>
+<summary>Print 02 — <code>orca-paste-1797428625659-2adc4613-886d-4d93-91a4-07fa452c0c09.png</code></summary>
+
+<img src="docs/orca-paste-1797428625659-2adc4613-886d-4d93-91a4-07fa452c0c09.png" width="600" alt="Print 02">
+
+</details>
+
+<details>
+<summary>Print 03 — <code>orca-paste-1797428645373-3751a576-cdd3-47e9-88a5-24607352d1d9.png</code></summary>
+
+<img src="docs/orca-paste-1797428645373-3751a576-cdd3-47e9-88a5-24607352d1d9.png" width="600" alt="Print 03">
+
+</details>
+
+<details>
+<summary>Print 04 — <code>orca-paste-1797428666683-7428f73d-75fc-4a02-9fab-155fdb915747.png</code></summary>
+
+<img src="docs/orca-paste-1797428666683-7428f73d-75fc-4a02-9fab-155fdb915747.png" width="600" alt="Print 04">
+
+</details>
+
+<details>
+<summary>Print 05 — <code>orca-paste-1797428759730-4bbdea25-a4f9-4aa7-9d72-7657129800e1.png</code></summary>
+
+<img src="docs/orca-paste-1797428759730-4bbdea25-a4f9-4aa7-9d72-7657129800e1.png" width="600" alt="Print 05">
+
+</details>
+
+<details>
+<summary>Print 06 — <code>orca-paste-1797445168679-cebd581e-7b89-4987-8ba6-6acff87c3fe3.png</code></summary>
+
+<img src="docs/orca-paste-1797445168679-cebd581e-7b89-4987-8ba6-6acff87c3fe3.png" width="600" alt="Print 06">
+
+</details>
+
+<details>
+<summary>Print 07 — <code>orca-paste-1797445284362-57eab6e5-3468-4a32-8fba-ae84f01872c6.png</code></summary>
+
+<img src="docs/orca-paste-1797445284362-57eab6e5-3468-4a32-8fba-ae84f01872c6.png" width="600" alt="Print 07">
+
+</details>
+
+<details>
+<summary>Print 08 — <code>orca-paste-1797448173754-3a277670-35f3-4afd-bcaa-93ad33ba7a25.png</code></summary>
+
+<img src="docs/orca-paste-1797448173754-3a277670-35f3-4afd-bcaa-93ad33ba7a25.png" width="600" alt="Print 08">
+
+</details>
+
+<details>
+<summary>Print 09 — <code>orca-paste-1797512771761-3a785f76-5f67-4e28-862f-8fa75e24c430.png</code></summary>
+
+<img src="docs/orca-paste-1797512771761-3a785f76-5f67-4e28-862f-8fa75e24c430.png" width="600" alt="Print 09">
+
+</details>
+
+<details>
+<summary>Print 10 — <code>terraform-canvas (1).png</code></summary>
+
+<img src="docs/terraform-canvas%20%281%29.png" width="600" alt="Print 10 - Terraform canvas">
+
+</details>
 
 ## Diário de estudo
 

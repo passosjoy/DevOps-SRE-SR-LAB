@@ -53,13 +53,7 @@ nslookup meu-servico.svc.cluster.local
 - Sintoma: pods reiniciando, erro 5xx sobe.
 - Evidências: `describe` mostra exit code 1; logs mostram env faltando.
 - Ações: rollback, corrigir ConfigMap/Secret, adicionar validação no pipeline.
-- RCA: por que a env faltante chegou em produção? (falta de validação, falta de teste).
-
-![](orca-paste-1797431393520-0e39b185-efb7-4bf9-b439-fe43c53da8af.png)
-
-![](orca-paste-1797431467800-3f594aaf-f8c3-4fcc-aa2f-6a603268aef1.png)
-
-![](orca-paste-1797431780204-814d7cbb-e20d-4eca-80fd-973957e8c7f1.png)
+- RCA: por que a env faltante chegou em produção? (falta de validação, falta de teste).![](orca-paste-1797431780204-814d7cbb-e20d-4eca-80fd-973957e8c7f1.png)
 
 ### Cenário B — Latência alta e timeouts
 
@@ -67,8 +61,6 @@ nslookup meu-servico.svc.cluster.local
 - Hipóteses: dependência lenta, saturação CPU, GC, rede, throttling.
 - Evidências: métricas de latência por dependência, CPU/mem, conexões.
 - Mitigação: escalar, aumentar timeout com cuidado, circuit breaker, rollback.
-
-![](orca-paste-1797432286747-85029ebb-395e-49bf-920b-8c9c71cd6f69.png)
 
 ### Cenário C — Nós EKS NotReady
 
@@ -111,8 +103,8 @@ Aqui eu vou deixar isso como um template, bom para ser preenchido em qualquer ce
 
 ## Checklist de fixação
 
-- [x] Sei conduzir triagem por sintoma/impacto/escopo
-- [x] Sei coletar evidências em K8s e AWS
-- [x] Sei fazer rollback seguro
-- [x] Sei escrever RCA blameless com ações preventivas
-- [x] Sei diferenciar mitigação de correção definitiva
+- [ ] Sei conduzir triagem por sintoma/impacto/escopo
+- [ ] Sei coletar evidências em K8s e AWS
+- [ ] Sei fazer rollback seguro
+- [ ] Sei escrever RCA blameless com ações preventivas
+- [ ] Sei diferenciar mitigação de correção definitiva

@@ -119,11 +119,11 @@ Agente instalado  cluster
 
 ## Checklist de fixação
 
-- [x] Sei explicar cada stage do Jenkinsfile
-- [x] Sei onde colocar SAST/SCA/scan de imagem
-- [x] Sei usar credenciais do Jenkins sem vazar segredo
-- [x] Sei o que é uma shared library Groovy
-- [x] Sei por que imagem deve ser imutável entre ambientes
+- [ ] Sei explicar cada stage do Jenkinsfile
+- [ ] Sei onde colocar SAST/SCA/scan de imagem
+- [ ] Sei usar credenciais do Jenkins sem vazar segredo
+- [ ] Sei o que é uma shared library Groovy
+- [ ] Sei por que imagem deve ser imutável entre ambientes
 
 ## **Observação**
 

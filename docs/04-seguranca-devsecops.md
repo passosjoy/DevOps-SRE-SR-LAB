@@ -59,8 +59,8 @@ gitleaks detect --source .
 5. Use `scripts/vuln_report.py` para gerar um relatório consolidado de exemplo.
 
 ## Checklist de fixação
-- [x] Sei diferenciar SAST, SCA, image scan, DAST, secret scan
-- [x] Sei priorizar vulnerabilidade por contexto (não só CVSS)
-- [x] Sei onde encaixar cada controle no CI/CD
-- [x] Sei propor remediação e validar correção
-- [x] Sei hardening básico de container/Kubernetes
+- [ ] Sei diferenciar SAST, SCA, image scan, DAST, secret scan
+- [ ] Sei priorizar vulnerabilidade por contexto (não só CVSS)
+- [ ] Sei onde encaixar cada controle no CI/CD
+- [ ] Sei propor remediação e validar correção
+- [ ] Sei hardening básico de container/Kubernetes

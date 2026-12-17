@@ -47,10 +47,10 @@ kubectl get nodes
 - `terraform state lock`: outro apply em andamento ou lock preso (use com cuidado).
 
 ## Checklist de fixação
-- [x] Consigo explicar o fluxo: Internet -> ALB (public) -> Service/Ingress -> Pod (private)
-- [x] Sei o que o Terraform state guarda e por que não versionar sem proteção
-- [x] Sei diferença entre `terraform plan` e `apply`
-- [x] Sei como o kubeconfig aponta para o cluster EKS
-- [x] Sei pelo menos 3 controles de segurança de rede na AWS (SG, NACL, subnets privadas)
+- [ ] Consigo explicar o fluxo: Internet -> ALB (public) -> Service/Ingress -> Pod (private)
+- [ ] Sei o que o Terraform state guarda e por que não versionar sem proteção
+- [ ] Sei diferença entre `terraform plan` e `apply`
+- [ ] Sei como o kubeconfig aponta para o cluster EKS
+- [ ] Sei pelo menos 3 controles de segurança de rede na AWS (SG, NACL, subnets privadas)
 
 ![](terraform-canvas%20(1).png)

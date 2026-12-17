@@ -199,12 +199,12 @@ kubectl -n sre-lab rollout undo deploy/sre-lab-app
 - **Service sem endpoint**: selector não bate com labels do pod.
 
 ## Checklist de fixação
-- [x] Sei explicar Deployment vs Pod vs ReplicaSet
-- [x] Sei debugar um pod com describe/logs/events
-- [x] Sei fazer rollback
-- [x] Sei explicar readiness/liveness/startup
-- [x] Sei explicar por que requests/limits importam
-- [x] Sei aplicar NetworkPolicy e RBAC básico
+- [ ] Sei explicar Deployment vs Pod vs ReplicaSet
+- [ ] Sei debugar um pod com describe/logs/events
+- [ ] Sei fazer rollback
+- [ ] Sei explicar readiness/liveness/startup
+- [ ] Sei explicar por que requests/limits importam
+- [ ] Sei aplicar NetworkPolicy e RBAC básico
 - [ ] Sei explicar por que o HPA fica `<unknown>` sem metrics-server
 - [ ] Sei validar a Resource Metrics API (`kubectl get apiservice`)
 - [ ] Sei diagnosticar `cni plugin not initialized` e instalar o CNI no kind/minikube

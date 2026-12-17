@@ -51,6 +51,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Praticar os [Comandos de troubleshooting](docs/02-kubernetes-eks.md#comandos-de-troubleshooting-decore)
   - [ ] Simular os [Cenários de falha](docs/02-kubernetes-eks.md#cenários-de-falha-para-praticar)
   - [ ] Instalar o metrics-server e tirar o HPA de `<unknown>` ([HPA e metrics-server](docs/02-kubernetes-eks.md#hpa-e-metrics-server))
+  - [ ] Diagnosticar e corrigir `cni plugin not initialized` no kind/minikube ([CNI: nodes NotReady](docs/02-kubernetes-eks.md#cni-nodes-notready-cni-plugin-not-initialized))
   - [ ] Validar o [Checklist de fixação](docs/02-kubernetes-eks.md#checklist-de-fixação)
 - Evidências:
   - 

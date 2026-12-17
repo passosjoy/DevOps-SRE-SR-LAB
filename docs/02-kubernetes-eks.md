@@ -89,6 +89,87 @@ kubectl -n sre-lab get hpa -w                   # "current" deixa de ser <unknow
 - [ ] Pods `Running`/`Ready` (pod não pronto não gera métrica utilizável)
 - [ ] Nodes `Ready` — em kind, CNI instalada; node `NotReady` também quebra métricas
 
+## CNI: nodes `NotReady` (`cni plugin not initialized`)
+
+Sem CNI, o kubelet reporta:
+
+```
+KubeletNotReady  container runtime network not ready: NetworkReady=false reason:NetworkPluginNotReady message:docker: network plugin is not ready: cni config uninitialized
+```
+
+Os nós ficam `NotReady` com o taint `node.kubernetes.io/not-ready:NoSchedule`. Consequência direta: **nenhum pod é agendado** (fica `Pending`) e o HPA continua `<unknown>` — é a mesma causa raiz da seção anterior.
+
+### Diagnóstico
+```bash
+kubectl get nodes -o wide
+kubectl describe node <node> | Select-String -Pattern "Ready|Taints|cni"
+kubectl get pods -A -o wide | grep -Ei "calico|flannel|cilium|kindnet|weave"
+kubectl get events -A --field-selector reason=NetworkNotReady
+```
+
+### kind
+
+Por padrão o kind já instala o **kindnetd**. Se o cluster foi criado com `disableDefaultCNI: true` no config, instale outro CNI:
+
+```bash
+# CIDR padrão do kind é 10.244.0.0/16 (confira antes):
+kubectl get nodes -o jsonpath='{.items[0].spec.podCIDR}'
+
+kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+
+# Alternativa (Calico):
+# kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.28.0/manifests/calico.yaml
+
+kubectl -n kube-system rollout status ds/kube-flannel-ds --timeout=180s
+kubectl get nodes -o wide    # STATUS deve virar Ready
+```
+
+Se o cluster foi criado sem CNI de propósito, a forma mais limpa é recriá-lo sem `disableDefaultCNI: true`:
+
+```bash
+kind delete cluster --name cka
+kind create cluster --name cka --config kind-config.yaml
+```
+
+> Depois de corrigir o CNI, recarregue a imagem local se necessário:
+> `kind load docker-image sre-lab-app:local --name cka`
+
+### minikube
+
+O minikube escolhe um CNI conforme o driver; você pode forçar na criação:
+
+```bash
+minikube delete
+minikube start --cni=flannel     # ou --cni=calico / --cni=cilium
+```
+
+Em cluster já existente, use o add-on (evite dois CNIs ao mesmo tempo):
+
+```bash
+minikube addons list | grep -Ei "calico|flannel|cilium|kindnet"
+minikube addons enable flannel
+kubectl get nodes -o wide
+```
+
+### EKS
+
+O EKS usa o **AWS VPC CNI** (DaemonSet `aws-node` em `kube-system`):
+
+```bash
+kubectl -n kube-system get ds aws-node
+kubectl -n kube-system rollout status ds/aws-node --timeout=180s
+```
+
+Se o DaemonSet não existir, habilite o add-on `vpc-cni` (via `aws eks update-addon` ou Console).
+
+### Validação final
+```bash
+kubectl get nodes                           # STATUS Ready e sem taint not-ready
+kubectl -n sre-lab get pods -o wide         # pods agendados e Running
+kubectl -n sre-lab top pods                 # métricas (depende do metrics-server)
+kubectl -n sre-lab get hpa
+```
+
 ## Exercícios
 1. **Escala:** aumente replicas para 3 e observe a distribuição dos pods.
 2. **Rollout:** altere a tag da imagem para uma inexistente, veja o erro, e faça `kubectl rollout undo`.
@@ -97,6 +178,7 @@ kubectl -n sre-lab get hpa -w                   # "current" deixa de ser <unknow
 5. **Segurança:** aplique a `NetworkPolicy` e valide quem consegue acessar o pod.
 6. **RBAC:** aplique o role readonly e teste permissões com `kubectl auth can-i`.
 7. **HPA:** instale o metrics-server, confirme `kubectl top pods` e veja o HPA sair de `<unknown>`. Gere carga e observe o scale-out.
+8. **CNI:** com o cluster `NotReady`, rode o diagnose, instale o CNI e veja os pods saírem de `Pending`.
 
 ## Comandos de troubleshooting (decore)
 ```bash
@@ -113,6 +195,7 @@ kubectl -n sre-lab rollout undo deploy/sre-lab-app
 - **ImagePullBackOff**: imagem/tag errada, falta permissão no ECR.
 - **CrashLoopBackOff**: app quebrando na inicialização, env inválida.
 - **Pending**: sem recurso no cluster, node selector/affinity impossível.
+- **Nodes `NotReady` / pods `Pending` em massa**: CNI ausente (`cni plugin not initialized`) e taint `not-ready:NoSchedule`.
 - **Service sem endpoint**: selector não bate com labels do pod.
 
 ## Checklist de fixação
@@ -124,3 +207,5 @@ kubectl -n sre-lab rollout undo deploy/sre-lab-app
 - [x] Sei aplicar NetworkPolicy e RBAC básico
 - [ ] Sei explicar por que o HPA fica `<unknown>` sem metrics-server
 - [ ] Sei validar a Resource Metrics API (`kubectl get apiservice`)
+- [ ] Sei diagnosticar `cni plugin not initialized` e instalar o CNI no kind/minikube
+- [ ] Sei explicar por que node `NotReady` impede pods e métricas

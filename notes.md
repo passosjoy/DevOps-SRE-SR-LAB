@@ -179,9 +179,9 @@ Ao identificar de qual tema é cada um, cite o número do print na linha **Evid�
 </details>
 
 <details>
-<summary>Print 08 — <code>orca-paste-1797448173754-3a277670-35f3-4afd-bcaa-93ad33ba7a25.png</code></summary>
+<summary>Print 08 — <code>Captura de tela 2026-12-17 102547.png</code></summary>
 
-<img src="docs/orca-paste-1797448173754-3a277670-35f3-4afd-bcaa-93ad33ba7a25.png" width="600" alt="Print 08">
+<img src="docs/Captura%20de%20tela%202026-12-17%20102547.png" width="600" alt="Print 08">
 
 </details>
 

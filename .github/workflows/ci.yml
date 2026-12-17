@@ -12,6 +12,8 @@ permissions:
 
 env:
   IMAGE_NAME: sre-lab-app
+  # Política: HIGH/CRITICAL bloqueiam o pipeline; MEDIUM/LOW ficam só no relatório.
+  BLOCK_SEVERITY: HIGH,CRITICAL
 
 jobs:
   test:
@@ -48,8 +50,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Run Semgrep
-        run: semgrep scan --config auto --error --severity ERROR app
+      # --severity filtra o relatório; --error é o que faz o job falhar.
+      - name: Semgrep (bloqueia ERROR)
+        run: semgrep scan --config auto --severity ERROR --error app
 
   sca_npm_audit:
     name: SCA (npm audit)
@@ -70,13 +73,52 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: npm audit (high)
+      # --audit-level define o menor nível que gera exit 1 (high + critical).
+      - name: npm audit (bloqueia high/critical)
         run: npm audit --omit=dev --audit-level=high
+
+  secrets_scan:
+    name: Secrets (Gitleaks)
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Checkout (histórico completo)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Evita precisar de pull-requests: write; o job falha se achar segredo.
+          GITLEAKS_ENABLE_COMMENTS: 'false'
+          # Conta organizacional: configure GITLEAKS_LICENSE como secret.
+          # GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+
+  iac_filesystem_scan:
+    name: Trivy FS/IaC (HIGH/CRITICAL)
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # --severity filtra; exit-code é o que falha o job.
+      - name: Trivy fs (repo + IaC)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: table
+          severity: ${{ env.BLOCK_SEVERITY }}
+          exit-code: '1'
+          ignore-unfixed: false
 
   build_and_scan_image:
     name: Build + Scan Image (Trivy)
     runs-on: ubuntu-latest
-    needs: [sast_semgrep, sca_npm_audit]
+    needs: [sast_semgrep, sca_npm_audit, secrets_scan, iac_filesystem_scan]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -88,39 +130,17 @@ jobs:
       - name: Build Docker image
         run: docker build -t ${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.tag }} ./app
 
-      - name: Trivy image scan
+      - name: Trivy image scan (bloqueia HIGH/CRITICAL)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.tag }}
           format: table
-          severity: HIGH,CRITICAL
-          exit-code: "1"
-          ignore-unfixed: true
+          severity: ${{ env.BLOCK_SEVERITY }}
+          exit-code: '1'
+          ignore-unfixed: false
 
-  # Exemplo (desabilitado): push para ECR e deploy no EKS
-  # deploy:
-  #   name: Deploy (EKS)
-  #   runs-on: ubuntu-latest
-  #   needs: build_and_scan_image
-  #   if: github.ref == 'refs/heads/main'
-  #   permissions:
-  #     id-token: write   # OIDC para AWS
-  #     contents: read
-  #   steps:
-  #     - uses: actions/checkout@v4
-  #     - uses: aws-actions/configure-aws-credentials@v4
-  #       with:
-  #         role-to-assume: arn:aws:iam::<ACCOUNT_ID>:role/<GITHUB_OIDC_ROLE>
-  #         aws-region: us-east-1
-  #     - uses: aws-actions/amazon-ecr-login@v2
-  #     - name: Build, tag, push
-  #       run: |
-  #         IMAGE=${{ secrets.ECR_REGISTRY }}/sre-lab-app:${GITHUB_SHA::7}
-  #         docker build -t $IMAGE ./app
-  #         docker push $IMAGE
-  #     - name: Deploy
-  #       run: |
-  #         aws eks update-kubeconfig --region us-east-1 --name sre-lab-dev-eks
-  #         kubectl apply -f k8s/base/
-  #         kubectl -n sre-lab rollout status deploy/sre-lab-app --timeout=120s
-
+# CD fica fora deste workflow:
+#   - infra (AWS/EKS/ECR): .github/workflows/terraform.yml
+#   - deploy da aplicação: Argo CD (docs/08-gitops-argocd.md)
+# Se quiser publicar a imagem, faça push para ECR e atualize o manifest/image tag no Git;
+# o Argo CD é que aplica no cluster (não o CI com kubectl apply).

@@ -22,6 +22,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
 | Kafka, RabbitMQ e Elasticsearch | [06 — Mensageria e busca](docs/06-mensageria-busca.md) | [Exercícios](docs/06-mensageria-busca.md#exercícios) | [Checklist de fixação](docs/06-mensageria-busca.md#checklist-de-fixação) | [ ] |
 | Troubleshooting e RCA | [07 — Troubleshooting/RCA](docs/07-troubleshooting-rca.md) | [Cenários de prática](docs/07-troubleshooting-rca.md#cenários-de-prática-simule-e-responda) | [Checklist de fixação](docs/07-troubleshooting-rca.md#checklist-de-fixação) | [ ] |
 | GitOps e Argo CD | [08 — GitOps/Argo CD](docs/08-gitops-argocd.md) | [Exercícios](docs/08-gitops-argocd.md#exercícios) | [Checklist de fixação](docs/08-gitops-argocd.md#checklist-de-fixação) | [ ] |
+| GitHub Actions + CI/CD moderno | [09 — GitHub Actions e GitOps](docs/09-github-actions-e-gitops.md) | [Exercícios](docs/09-github-actions-e-gitops.md#exercícios) | [Checklist de fixação](docs/09-github-actions-e-gitops.md#checklist-de-fixação) | [ ] |
 
 ## Tarefas por tema
 
@@ -106,6 +107,17 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Validar o [Checklist de fixação](docs/08-gitops-argocd.md#checklist-de-fixação)
 - Evidências:
   - 
+
+### 09 — GitHub Actions e CI/CD moderno
+- Guia: [docs/09-github-actions-e-gitops.md](docs/09-github-actions-e-gitops.md)
+- Tarefas:
+  - [ ] Entender a divisão CI (GitHub Actions) x CD (Argo CD)
+  - [ ] Conferir os 4 tipos de scan em [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+  - [ ] Entender a política de severidade e a diferença entre filtrar e falhar
+  - [ ] Configurar `AWS_ROLE_ARN` (OIDC) e rodar o [`.github/workflows/terraform.yml`](.github/workflows/terraform.yml) em `plan`
+  - [ ] Validar o [Checklist de fixação](docs/09-github-actions-e-gitops.md#checklist-de-fixação)
+- Evidências:
+  -
 
 ## Diário de estudo
 

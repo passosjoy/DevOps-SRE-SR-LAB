@@ -1,0 +1,78 @@
+name: Infra - Terraform (AWS)
+
+# Credenciais NÃO ficam no repositório: use OIDC.
+# Crie uma IAM Role com trust para token.actions.githubusercontent.com e
+# guarde a ARN no secret do repo: AWS_ROLE_ARN.
+
+on:
+  pull_request:
+    paths: [ 'terraform/**' ]
+  push:
+    branches: [ 'main' ]
+    paths: [ 'terraform/**' ]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'plan (só planeja) ou apply (aplica na AWS)'
+        required: true
+        default: 'plan'
+        type: choice
+        options: [ 'plan', 'apply' ]
+
+permissions:
+  contents: read
+  id-token: write   # obrigatório para assumir a role via OIDC
+
+env:
+  AWS_REGION: us-east-1
+  AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
+
+jobs:
+  terraform:
+    name: Terraform validate / plan / apply
+    runs-on: ubuntu-latest
+    # Recomendado: em Settings > Environments, crie "infra" e adicione reviewers.
+    environment: infra
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verificar secret AWS_ROLE_ARN
+        if: env.AWS_ROLE_ARN == ''
+        run: |
+          echo "Configure o secret AWS_ROLE_ARN (role OIDC da AWS) antes de rodar."
+          exit 1
+
+      - name: Configurar credenciais AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.9.8'
+
+      - name: Terraform fmt (check)
+        run: terraform fmt -check -recursive
+
+      - name: Terraform init
+        # Antes de usar apply de verdade, habilite o backend S3 em versions.tf:
+        # sem backend remoto o state morre no runner e o plan sempre recria tudo.
+        run: terraform init -input=false
+
+      - name: Terraform validate
+        run: terraform validate
+
+      - name: Terraform plan
+        id: plan
+        run: terraform plan -input=false -out=tfplan
+
+      # Apply só quando executado manualmente com action=apply (não automático no push).
+      - name: Terraform apply
+        if: github.event_name == 'workflow_dispatch' && inputs.action == 'apply'
+        run: terraform apply -input=false -auto-approve tfplan

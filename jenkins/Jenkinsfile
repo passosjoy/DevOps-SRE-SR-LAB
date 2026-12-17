@@ -5,7 +5,7 @@
 pipeline {
   agent any
   tools {
-      node.js('22.1.0')
+      nodejs 'nodejs-22-6-0'
   }
 
   options {
@@ -29,8 +29,7 @@ pipeline {
   parameters {
     booleanParam(name: 'ENABLE_PUBLISH', defaultValue: false, description: 'Habilita push da imagem para o registry (ECR/GHCR). Sem AWS, deixe false.')
     booleanParam(name: 'RUN_DEPLOY', defaultValue: false, description: 'Executar deploy no cluster (requer ENABLE_PUBLISH + kubeconfig/credenciais)')
-    booleanParam(name: 'FAIL_ON_HIGH', defaultValue: true, description: 'Falhar pipeline em vulnerabilidades HIGH/CRITICAL')
-    string(name: 'NODE_VERSION', defaultValue: '20', description: 'Versao do Node.js a usar no agente (baixada via tarball, sem root)')
+    booleanParam(name: 'FAIL_ON_HIGH', defaultValue: true, description: 'Falhar pipeline em vulnerabilidades HIGH/CRITICAL')  
   }
 
   stages {

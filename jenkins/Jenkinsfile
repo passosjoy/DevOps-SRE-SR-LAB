@@ -75,12 +75,22 @@ pipeline {
               }
 
               # Baixa versao LTS major (ex.: 20) como tarball binario; nao precisa de root.
-              NODE_MAJOR="${NODE_VER%%.*}"
-              NODE_DIST="$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m | sed 's/x86_64/x64/; s/aarch64/arm64/')"
-              NODE_TARBALL="node-v${NODE_MAJOR}-linux-${NODE_DIST}.tar.xz"
-              NODE_URL="https://nodejs.org/dist/latest-v${NODE_MAJOR}.x/${NODE_TARBALL}"
-
               mkdir -p "${TOOLS_DIR}"
+              NODE_MAJOR="${NODE_VER%%.*}"
+              NODE_ARCH="$(uname -m | sed 's/x86_64/x64/; s/aarch64/arm64/')"
+              NODE_BASE="https://nodejs.org/dist/latest-v${NODE_MAJOR}.x"
+
+              # O nome do tarball inclui a versao completa (ex.: node-v20.20.2-linux-x64.tar.xz).
+              # Descobre pelo SHASUMS256.txt em vez de adivinhar.
+              SUMS="${TOOLS_DIR}/SHASUMS256-v${NODE_MAJOR}.txt"
+              download "${NODE_BASE}/SHASUMS256.txt" "${SUMS}"
+              NODE_TARBALL="$(awk -v arch="${NODE_ARCH}" '$2 ~ ("^node-v[0-9.]+-linux-" arch "\\.tar\\.xz$") {print $2; exit}' "${SUMS}")"
+              if [ -z "${NODE_TARBALL}" ]; then
+                echo "[NODE] ERRO: tarball linux-${NODE_ARCH} nao encontrado em ${NODE_BASE}/SHASUMS256.txt" >&2
+                exit 1
+              fi
+              NODE_URL="${NODE_BASE}/${NODE_TARBALL}"
+
               echo "[NODE] Baixando ${NODE_URL}"
               download "${NODE_URL}" "${TOOLS_DIR}/${NODE_TARBALL}"
               tar -xJf "${TOOLS_DIR}/${NODE_TARBALL}" -C "${TOOLS_DIR}" --strip-components=1

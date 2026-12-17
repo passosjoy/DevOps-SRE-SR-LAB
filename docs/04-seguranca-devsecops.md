@@ -51,6 +51,31 @@ gitleaks detect --source .
 - NetworkPolicy de exemplo em `k8s/security/`
 - RBAC de leitura em `k8s/security/`
 
+## Caso real do lab: 22 CVEs HIGH no `node-tar` do npm
+
+A imagem base `node:26.15.0-alpine` traz o npm com um `node_modules/tar` antigo. O Trivy reportava 22 achados HIGH em `/usr/local/lib/node_modules/npm/node_modules/tar/package.json`, bloqueando o job `build_and_scan_image` (`exit-code: 1`).
+
+**Correção aplicada:** `app/Dockerfile` virou multi-stage e a stage `runtime` remove npm/npx:
+
+```dockerfile
+USER root
+RUN rm -rf /usr/local/lib/node_modules/npm \
+    && rm -f /usr/local/bin/npm /usr/local/bin/npx
+USER app
+```
+
+A app não tem dependências externas e não usa npm em runtime — só o binário `node`. Isso elimina o `node-tar` da imagem final sem mascarar o achado com `.trivyignore`.
+
+**Validação:**
+```bash
+docker build -t sre-lab-app:local ./app
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest \
+  image --severity HIGH,CRITICAL --no-progress sre-lab-app:local
+# alpine: 0  |  app/package.json (node-pkg): 0
+```
+
+> Alternativas ruins: `.trivyignore` ou `ignore-unfixed: true` só para "esconder" os achados. Prefira remover o componente afetado ou atualizar a imagem base.
+
 ## Exercícios
 1. Rode (ou simule) `npm audit` no `app/` e classifique um achado.
 2. Defina uma política: quais severidades bloqueiam PR? e release?

@@ -1,5 +1,5 @@
 # Build/runtime em imagem única (app simples). Em apps maiores, use multi-stage.
-FROM node:20-alpine AS base
+FROM node:26.15.0-alpine AS base
 
 WORKDIR /app
 ENV NODE_ENV=production

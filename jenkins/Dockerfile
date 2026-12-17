@@ -24,4 +24,8 @@ RUN apt-get update \
 
 COPY --from=dockercli /usr/local/bin/docker /usr/local/bin/docker
 
+# Jenkins roda como root (-u root) e o volume jenkins_home pode ter arquivos
+# com dono jenkins (uid 1000). Evita "dubious ownership" do git no workspace.
+RUN git config --system --add safe.directory '*'
+
 USER jenkins

@@ -51,6 +51,7 @@ Para "considerar todas as severidades", use `severity: LOW,MEDIUM,HIGH,CRITICAL`
 
 - `.github/workflows/ci.yml` — `test` → (`sast_semgrep`, `sca_npm_audit`, `secrets_scan`, `iac_filesystem_scan`) → `build_and_scan_image`.
 - `.github/workflows/terraform.yml` — `fmt`/`init`/`validate`/`plan` em PR e push em `terraform/**`; `apply` apenas manual (`workflow_dispatch` com `action=apply`).
+- `.github/workflows/lint.yml` — workflow reutilizável (`workflow_call`) que roda `yamllint` com `.yamllint.yml` nos YAMLs de `.github/workflows/`, `k8s/` e `gitops/`. É chamado pelos dois workflows acima e também pode ser executado manualmente.
 
 ### Credenciais AWS sem access key no repo
 

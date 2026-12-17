@@ -16,8 +16,15 @@ env:
   BLOCK_SEVERITY: HIGH,CRITICAL
 
 jobs:
+  lint:
+    name: Lint (YAML)
+    uses: ./.github/workflows/lint.yml
+    permissions:
+      contents: read
+
   test:
     name: Test (Node.js)
+    needs: lint
     runs-on: ubuntu-latest
     defaults:
       run:

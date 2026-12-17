@@ -28,8 +28,15 @@ env:
   AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
 
 jobs:
+  lint:
+    name: Lint (YAML)
+    uses: ./.github/workflows/lint.yml
+    permissions:
+      contents: read
+
   terraform:
     name: Terraform validate / plan / apply
+    needs: lint
     runs-on: ubuntu-latest
     # Recomendado: em Settings > Environments, crie "infra" e adicione reviewers.
     environment: infra

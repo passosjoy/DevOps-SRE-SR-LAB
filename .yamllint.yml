@@ -1,0 +1,22 @@
+extends: default
+
+# Regras ajustadas para o padrão usado neste lab:
+# - arquivos Kubernetes não precisam de '---' no início;
+# - 'on:' é chave válida em GitHub Actions (não é booleano);
+# - listas como [ 'main' ] são aceitas.
+rules:
+  document-start: disable
+  line-length: disable
+  comments: disable
+  comments-indentation: disable
+  truthy:
+    allowed-values: ["true", "false", "on", "off"]
+    check-keys: false
+  brackets:
+    min-spaces-inside: 0
+    max-spaces-inside: 1
+  braces:
+    min-spaces-inside: 0
+    max-spaces-inside: 1
+  empty-lines:
+    max: 3

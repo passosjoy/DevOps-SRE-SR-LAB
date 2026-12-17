@@ -14,11 +14,6 @@ pipeline {
     buildDiscarder(logRotator(numToKeepStr: '20'))
   }
 
-  triggers {
-    // Jenkins local: GitHub nao alcanca localhost. Poll SCM detecta commits novos na main.
-    pollSCM('H/2 * * * *')
-  }
-
   environment {
     AWS_REGION      = 'us-east-1'
     PROJECT_NAME    = 'sre-lab'

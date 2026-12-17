@@ -50,6 +50,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Fazer os [Exercícios](docs/02-kubernetes-eks.md#exercícios)
   - [ ] Praticar os [Comandos de troubleshooting](docs/02-kubernetes-eks.md#comandos-de-troubleshooting-decore)
   - [ ] Simular os [Cenários de falha](docs/02-kubernetes-eks.md#cenários-de-falha-para-praticar)
+  - [ ] Instalar o metrics-server e tirar o HPA de `<unknown>` ([HPA e metrics-server](docs/02-kubernetes-eks.md#hpa-e-metrics-server))
   - [ ] Validar o [Checklist de fixação](docs/02-kubernetes-eks.md#checklist-de-fixação)
 - Evidências:
   - 

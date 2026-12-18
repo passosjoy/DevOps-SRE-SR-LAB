@@ -30,6 +30,20 @@ Este módulo dá uma base operacional para sustentar esses componentes (a vaga p
 
 > São manifests **apenas para laboratório local** (single node, sem persistência robusta). Não usar em produção.
 
+### Kafka: `ImagePullBackOff` com `bitnami/kafka:3.7`
+
+A tag `bitnami/kafka:3.7` não existe mais no Docker Hub (retorna `not found`), então o pod fica em `ImagePullBackOff`. O manifest do lab foi atualizado para a imagem oficial `apache/kafka:3.7.0`.
+
+Diferenças ao trocar Bitnami → Apache:
+- variáveis de ambiente perdem o prefixo `CFG`: `KAFKA_CFG_NODE_ID` → `KAFKA_NODE_ID`, `KAFKA_CFG_PROCESS_ROLES` → `KAFKA_PROCESS_ROLES`, etc.;
+- em single node, configure `KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1`, `KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1` e `KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1` para os tópicos internos não falharem.
+
+```bash
+kubectl -n sre-lab apply -f k8s/data/kafka-dev.yaml
+kubectl -n sre-lab rollout status deploy/kafka
+kubectl -n sre-lab exec deploy/kafka -- /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list
+```
+
 ## Exercícios
 ### Kafka
 - [ ] Suba o manifest e crie um topic com 3 partições.

@@ -55,6 +55,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Simular os [Cenários de falha](docs/02-kubernetes-eks.md#cenários-de-falha-para-praticar)
   - [ ] Instalar o metrics-server e tirar o HPA de `<unknown>` ([HPA e metrics-server](docs/02-kubernetes-eks.md#hpa-e-metrics-server))
   - [ ] Diagnosticar e corrigir `cni plugin not initialized` no kind/minikube ([CNI: nodes NotReady](docs/02-kubernetes-eks.md#cni-nodes-notready-cni-plugin-not-initialized))
+  - [x] Diagnosticar e corrigir `CreateContainerConfigError` por `USER` não numérico com `runAsNonRoot` ([Pod hardened](docs/02-kubernetes-eks.md#pod-hardened-em-createcontainerconfigerror-runasnonroot--user-não-numérico))
   - [ ] Validar o [Checklist de fixação](docs/02-kubernetes-eks.md#checklist-de-fixação)
 - Evidências:
   - Prints 01–05 e 14 (kind, deploy/app, CNI e HPA) — ver [galeria de prints](#evidências-prints).
@@ -90,6 +91,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
 ### 06 — Kafka, RabbitMQ e Elasticsearch
 - Guia: [docs/06-mensageria-busca.md](docs/06-mensageria-busca.md)
 - Tarefas:
+  - [x] Corrigir `ImagePullBackOff` do Kafka (`bitnami/kafka:3.7` removida → `apache/kafka:3.7.0`) ([Kafka: ImagePullBackOff](docs/06-mensageria-busca.md#kafka-imagepullbackoff-com-bitnamikafka37))
   - [ ] Fazer os [Exercícios](docs/06-mensageria-busca.md#exercícios)
   - [ ] Validar o [Checklist de fixação](docs/06-mensageria-busca.md#checklist-de-fixação)
 - Evidências:

@@ -45,7 +45,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Fazer os [Exercícios](docs/01-aws-eks.md#exercícios)
   - [ ] Validar o [Checklist de fixação](docs/01-aws-eks.md#checklist-de-fixação)
 - Evidências:
-  - Ver [galeria de prints](#evidências-prints).
+  - Print 15 (Terraform canvas) — ver [galeria de prints](#evidências-prints).
 
 ### 02 — Kubernetes / EKS
 - Guia: [docs/02-kubernetes-eks.md](docs/02-kubernetes-eks.md)
@@ -57,7 +57,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Diagnosticar e corrigir `cni plugin not initialized` no kind/minikube ([CNI: nodes NotReady](docs/02-kubernetes-eks.md#cni-nodes-notready-cni-plugin-not-initialized))
   - [ ] Validar o [Checklist de fixação](docs/02-kubernetes-eks.md#checklist-de-fixação)
 - Evidências:
-  - Ver [galeria de prints](#evidências-prints).
+  - Prints 01–05 e 14 (kind, deploy/app, CNI e HPA) — ver [galeria de prints](#evidências-prints).
 
 ### 03 — CI/CD com Jenkins + Groovy
 - Guia: [docs/03-cicd-jenkins.md](docs/03-cicd-jenkins.md)
@@ -67,7 +67,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Revisar [Boas práticas](docs/03-cicd-jenkins.md#boas-práticas)
   - [ ] Validar o [Checklist de fixação](docs/03-cicd-jenkins.md#checklist-de-fixação)
 - Evidências:
-  - Ver [galeria de prints](#evidências-prints).
+  - Prints 06–12 (Jenkins local: job, build #22, stages, plugins e Tools) — ver [galeria de prints](#evidências-prints).
 
 ### 04 — DevSecOps
 - Guia: [docs/04-seguranca-devsecops.md](docs/04-seguranca-devsecops.md)
@@ -112,7 +112,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
   - [ ] Testar drift/self-heal e rollback via Git
   - [ ] Validar o [Checklist de fixação](docs/08-gitops-argocd.md#checklist-de-fixação)
 - Evidências:
-  - Ver [galeria de prints](#evidências-prints).
+  - Print 13 (Argo CD: `sre-lab-app` Healthy/Synced) — ver [galeria de prints](#evidências-prints).
 
 ### 09 — GitHub Actions e CI/CD moderno
 - Guia: [docs/09-github-actions-e-gitops.md](docs/09-github-actions-e-gitops.md)
@@ -166,37 +166,72 @@ Ao identificar de qual tema é cada um, cite o número do print na linha **Evid�
 </details>
 
 <details>
-<summary>Print 06 — <code>orca-paste-1797445168679-cebd581e-7b89-4987-8ba6-6acff87c3fe3.png</code></summary>
+<summary>Print 06 — Jenkins: painel com o job <code>sre-lab-pipeline</code> e build #22 com sucesso — <code>orca-paste-1797578146519-628b1524-30fa-40f6-a9a3-ce0a3efed2a9.png</code></summary>
 
-<img src="docs/orca-paste-1797445168679-cebd581e-7b89-4987-8ba6-6acff87c3fe3.png" width="600" alt="Print 06">
-
-</details>
-
-<details>
-<summary>Print 07 — <code>orca-paste-1797445284362-57eab6e5-3468-4a32-8fba-ae84f01872c6.png</code></summary>
-
-<img src="docs/orca-paste-1797445284362-57eab6e5-3468-4a32-8fba-ae84f01872c6.png" width="600" alt="Print 07">
+<img src="docs/orca-paste-1797578146519-628b1524-30fa-40f6-a9a3-ce0a3efed2a9.png" width="600" alt="Print 06 - Jenkins painel">
 
 </details>
 
 <details>
-<summary>Print 08 — <code>Captura de tela 2026-12-17 102547.png</code></summary>
+<summary>Print 07 — Jenkins: job <code>sre-lab-pipeline</code> com build #22 estável/success — <code>orca-paste-1797578170973-bf1163a5-483e-4948-8eb9-20e2f94b6980.png</code></summary>
 
-<img src="docs/Captura%20de%20tela%202026-12-17%20102547.png" width="600" alt="Print 08">
-
-</details>
-
-<details>
-<summary>Print 09 — <code>orca-paste-1797512771761-3a785f76-5f67-4e28-862f-8fa75e24c430.png</code></summary>
-
-<img src="docs/orca-paste-1797512771761-3a785f76-5f67-4e28-862f-8fa75e24c430.png" width="600" alt="Print 09">
+<img src="docs/orca-paste-1797578170973-bf1163a5-483e-4948-8eb9-20e2f94b6980.png" width="600" alt="Print 07 - Jenkins job">
 
 </details>
 
 <details>
-<summary>Print 10 — <code>terraform-canvas (1).png</code></summary>
+<summary>Print 08 — Jenkins: build #22 e os commits de correção (changes) — <code>orca-paste-1797578225344-50a41cac-fa54-4563-b74f-1b7885b69af2.png</code></summary>
 
-<img src="docs/terraform-canvas%20%281%29.png" width="600" alt="Print 10 - Terraform canvas">
+<img src="docs/orca-paste-1797578225344-50a41cac-fa54-4563-b74f-1b7885b69af2.png" width="600" alt="Print 08 - Jenkins changes">
+
+</details>
+
+<details>
+<summary>Print 09 — Jenkins: build #22 com todos os stages verdes (Checkout SCM → Post Actions) — <code>orca-paste-1797578297070-432b9820-3b26-4882-87fb-5156c22be617.png</code></summary>
+
+<img src="docs/orca-paste-1797578297070-432b9820-3b26-4882-87fb-5156c22be617.png" width="600" alt="Print 09 - Jenkins stages">
+
+</details>
+
+<details>
+<summary>Print 10 — Jenkins: tela Gerenciar Jenkins — <code>orca-paste-1797578425086-62686cf3-d6eb-405a-9c01-76a7edd49393.png</code></summary>
+
+<img src="docs/orca-paste-1797578425086-62686cf3-d6eb-405a-9c01-76a7edd49393.png" width="600" alt="Print 10 - Jenkins gerenciar">
+
+</details>
+
+<details>
+<summary>Print 11 — Jenkins: plugins Docker instalados (Docker API, Docker Commons, Docker Pipeline e Docker plugin) — <code>orca-paste-1797578468909-c65d53b4-8a64-4b0c-bce2-1b3e04180ab6.png</code></summary>
+
+<img src="docs/orca-paste-1797578468909-c65d53b4-8a64-4b0c-bce2-1b3e04180ab6.png" width="600" alt="Print 11 - Jenkins plugins Docker">
+
+</details>
+
+<details>
+<summary>Print 12 — Jenkins: Tools com NodeJS instalações e Docker instalação <code>dockerps</code> — <code>orca-paste-1797578681604-7a010418-7220-4c70-a886-8554ad0af6cb.png</code></summary>
+
+<img src="docs/orca-paste-1797578681604-7a010418-7220-4c70-a886-8554ad0af6cb.png" width="600" alt="Print 12 - Jenkins tools">
+
+</details>
+
+<details>
+<summary>Print 13 — Argo CD: aplicação <code>sre-lab-app</code> Healthy/Synced — <code>Captura de tela 2026-12-17 102547.png</code></summary>
+
+<img src="docs/Captura%20de%20tela%202026-12-17%20102547.png" width="600" alt="Print 13 - Argo CD sre-lab-app">
+
+</details>
+
+<details>
+<summary>Print 14 — HPA <code>sre-lab-app</code>: <code>FailedGetResourceMetric</code> (metrics-server ausente) — <code>orca-paste-1797512771761-3a785f76-5f67-4e28-862f-8fa75e24c430.png</code></summary>
+
+<img src="docs/orca-paste-1797512771761-3a785f76-5f67-4e28-862f-8fa75e24c430.png" width="600" alt="Print 14 - HPA metrics-server">
+
+</details>
+
+<details>
+<summary>Print 15 — Terraform: canvas de VPC, EKS, IAM e ECR — <code>terraform-canvas (1).png</code></summary>
+
+<img src="docs/terraform-canvas%20%281%29.png" width="600" alt="Print 15 - Terraform canvas">
 
 </details>
 

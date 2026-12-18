@@ -167,11 +167,23 @@ Na página de configuração do job:
 - Cache de dependências com cuidado (não esconder falhas).
 - Logs claros e artefatos de evidência (relatórios de scan).
 
-![](orca-paste-1797445168679-cebd581e-7b89-4987-8ba6-6acff87c3fe3.png)
+**Evidências — Jenkins local (Prints 06–12 da galeria em notes.md):**
 
-Agente instalado  cluster
+![](orca-paste-1797578146519-628b1524-30fa-40f6-a9a3-ce0a3efed2a9.png)
 
-![](orca-paste-1797445284362-57eab6e5-3468-4a32-8fba-ae84f01872c6.png)
+![](orca-paste-1797578170973-bf1163a5-483e-4948-8eb9-20e2f94b6980.png)
+
+![](orca-paste-1797578225344-50a41cac-fa54-4563-b74f-1b7885b69af2.png)
+
+![](orca-paste-1797578297070-432b9820-3b26-4882-87fb-5156c22be617.png)
+
+![](orca-paste-1797578425086-62686cf3-d6eb-405a-9c01-76a7edd49393.png)
+
+![](orca-paste-1797578468909-c65d53b4-8a64-4b0c-bce2-1b3e04180ab6.png)
+
+![](orca-paste-1797578681604-7a010418-7220-4c70-a886-8554ad0af6cb.png)
+
+
 
 ## Checklist de fixação
 

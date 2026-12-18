@@ -62,6 +62,7 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
 ### 03 — CI/CD com Jenkins + Groovy
 - Guia: [docs/03-cicd-jenkins.md](docs/03-cicd-jenkins.md)
 - Tarefas:
+  - [x] Instalar os plugins do pipeline: **NodeJS** (`nodejs`, obrigatório) e **Docker Pipeline** (`docker-workflow`, opcional) — ver [Plugins usados neste lab](docs/03-cicd-jenkins.md#plugins-usados-neste-lab-o-que-tive-que-incluir)
   - [ ] Fazer os [Exercícios](docs/03-cicd-jenkins.md#exercícios)
   - [ ] Revisar [Boas práticas](docs/03-cicd-jenkins.md#boas-práticas)
   - [ ] Validar o [Checklist de fixação](docs/03-cicd-jenkins.md#checklist-de-fixação)

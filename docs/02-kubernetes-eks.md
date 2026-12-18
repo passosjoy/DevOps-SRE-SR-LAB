@@ -191,8 +191,47 @@ kubectl -n sre-lab rollout status deploy/sre-lab-app
 kubectl -n sre-lab rollout undo deploy/sre-lab-app
 ```
 
+## Pod hardened em `CreateContainerConfigError` (`runAsNonRoot` + `USER` não numérico)
+
+Sintoma no `describe pod`:
+
+```
+State: Waiting
+  Reason: CreateContainerConfigError
+Warning Failed ... Error: container has runAsNonRoot and image has non-numeric user (app), cannot verify user is non-root
+```
+
+Causa: com `securityContext.runAsNonRoot: true`, o kubelet precisa saber que o UID do container não é 0. Se a imagem tem `USER app` (nome, sem UID), ele não consegue verificar e bloqueia a criação do container — mesmo que o usuário no `/etc/passwd` seja não-root.
+
+Correção (aplicada em `app/Dockerfile`, `k8s/base/deployment.yaml` e `k8s/security/pod-security-context-example.yaml`):
+
+```dockerfile
+# imagem: UID/GID numéricos explícitos
+RUN addgroup -g 10001 -S app && adduser -u 10001 -S app -G app
+USER 10001:10001
+```
+
+```yaml
+# Pod/Deployment: securityContext numérico alinhado à imagem
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+```
+
+```bash
+docker build -t sre-lab-app:local ./app
+kind load docker-image sre-lab-app:local --name cka
+kubectl -n sre-lab apply -f k8s/security/pod-security-context-example.yaml
+kubectl -n sre-lab get pod hardened-example
+```
+
+> Obs.: o Pod `hardened-example` é um Pod "solto" — `securityContext` não é patchável via `kubectl apply`; é preciso `kubectl delete pod` e recriar. Se o `runAsUser` estiver só no Pod e divergente da imagem, alinhe os dois (ou use um UID numérico na imagem).
+
 ## Cenários de falha para praticar
 - **ImagePullBackOff**: imagem/tag errada, falta permissão no ECR.
+- **CreateContainerConfigError**: `runAsNonRoot: true` com imagem de `USER` não numérico, Secret/ConfigMap ausente, volume não montado.
 - **CrashLoopBackOff**: app quebrando na inicialização, env inválida.
 - **Pending**: sem recurso no cluster, node selector/affinity impossível.
 - **Nodes `NotReady` / pods `Pending` em massa**: CNI ausente (`cni plugin not initialized`) e taint `not-ready:NoSchedule`.
@@ -209,3 +248,4 @@ kubectl -n sre-lab rollout undo deploy/sre-lab-app
 - [ ] Sei validar a Resource Metrics API (`kubectl get apiservice`)
 - [ ] Sei diagnosticar `cni plugin not initialized` e instalar o CNI no kind/minikube
 - [ ] Sei explicar por que node `NotReady` impede pods e métricas
+- [ ] Sei diagnosticar `CreateContainerConfigError` por `USER` não numérico com `runAsNonRoot`

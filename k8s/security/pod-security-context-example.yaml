@@ -9,6 +9,10 @@ spec:
   automountServiceAccountToken: false
   securityContext:
     runAsNonRoot: true
+    # UID/GID numericos: com runAsNonRoot o kubelet nao consegue validar
+    # USER nao numerico (ex.: USER app) e o pod fica em CreateContainerConfigError.
+    runAsUser: 10001
+    runAsGroup: 10001
     seccompProfile:
       type: RuntimeDefault
   containers:

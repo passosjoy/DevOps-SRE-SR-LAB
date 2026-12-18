@@ -9,8 +9,11 @@ ENV NODE_ENV=production
 COPY package.json ./
 COPY src ./src
 
-# Usuario nao-root (hardening)
-RUN addgroup -S app && adduser -S app -G app
+# Usuario nao-root (hardening).
+# UID/GID explicitos e numericos: com `USER app` o kubelet nao consegue validar
+# runAsNonRoot (imagem com usuario nao numerico) e o pod fica em
+# CreateContainerConfigError ("image has non-numeric user").
+RUN addgroup -g 10001 -S app && adduser -u 10001 -S app -G app
 
 FROM base AS runtime
 
@@ -19,7 +22,7 @@ FROM base AS runtime
 USER root
 RUN rm -rf /usr/local/lib/node_modules/npm \
     && rm -f /usr/local/bin/npm /usr/local/bin/npx
-USER app
+USER 10001:10001
 
 EXPOSE 3000
 

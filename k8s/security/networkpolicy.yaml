@@ -21,6 +21,22 @@ spec:
         - protocol: TCP
           port: 3000
   egress:
+    # Kafka/RabbitMQ/Elasticsearch do mesmo namespace.
+    # Sem esta regra o egress default-deny do seletor `app: sre-lab-app` bloqueia
+    # a conexão com os brokers (o app fica com timeout em 9092/5672/9200).
+    - to:
+        - podSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values: ["kafka", "rabbitmq", "elasticsearch"]
+      ports:
+        - protocol: TCP
+          port: 9092
+        - protocol: TCP
+          port: 5672
+        - protocol: TCP
+          port: 9200
     # Permite DNS (kube-dns/coredns) - ajuste o namespace/labels conforme o cluster
     - to:
         - namespaceSelector:

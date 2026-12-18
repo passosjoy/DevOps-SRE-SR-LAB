@@ -92,6 +92,9 @@ Marque os itens concluídos com `[x]` e adicione observações curtas (o que apr
 - Guia: [docs/06-mensageria-busca.md](docs/06-mensageria-busca.md)
 - Tarefas:
   - [x] Corrigir `ImagePullBackOff` do Kafka (`bitnami/kafka:3.7` removida → `apache/kafka:3.7.0`) ([Kafka: ImagePullBackOff](docs/06-mensageria-busca.md#kafka-imagepullbackoff-com-bitnamikafka37))
+  - [x] Criar tópico `pedidos` (3 partições), produzir 10 mensagens e medir lag com consumer group ([Kafka: passo a passo](docs/06-mensageria-busca.md#kafka-criar-tópico-produzir-consumir-e-medir-lag-passo-a-passo))
+  - [x] Fila com DLQ no RabbitMQ e mensagem rejeitada ([RabbitMQ: fila com DLQ](docs/06-mensageria-busca.md#rabbitmq-fila-com-dlq-e-mensagem-rejeitada-passo-a-passo))
+  - [x] Liberar egress da app para os brokers na NetworkPolicy ([Seu app está ligado a eles?](docs/06-mensageria-busca.md#seu-app-está-ligado-a-eles))
   - [ ] Fazer os [Exercícios](docs/06-mensageria-busca.md#exercícios)
   - [ ] Validar o [Checklist de fixação](docs/06-mensageria-busca.md#checklist-de-fixação)
 - Evidências:
